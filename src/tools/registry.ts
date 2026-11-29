@@ -42,7 +42,8 @@ import {
   Languages,
   Timer,
   SlidersHorizontal,
-  Braces
+  Braces,
+  Send
 } from 'lucide-vue-next';
 import type { CategoryInfo, ToolItem, CategoryId } from './types';
 
@@ -82,6 +83,7 @@ import SemverTester from './text/SemverTester.vue';
 import HarViewer from './network/HarViewer.vue';
 import PortScanner from './network/PortScanner.vue';
 import WsSseTester from './network/WsSseTester.vue';
+import RestClient from './network/RestClient.vue';
 import CidrCalculator from './network/CidrCalculator.vue';
 import HttpStatusCodes from './network/HttpStatusCodes.vue';
 
@@ -1031,6 +1033,33 @@ export const tools: ToolItem[] = [
       '网关'
     ],
     component: markRaw(HttpStatusCodes),
+  },
+  {
+    id: 'rest-client',
+    categoryId: 'network',
+    nameKey: 'tools.restClient.name',
+    descKey: 'tools.restClient.desc',
+    icon: markRaw(Send),
+    keywords: [
+      'rest',
+      'http',
+      'https',
+      'api',
+      'client',
+      'postman',
+      'curl',
+      'fetch',
+      'axios',
+      'get',
+      'post',
+      'put',
+      'delete',
+      'bearer',
+      '接口调试',
+      '请求',
+      '网络测试',
+    ],
+    component: markRaw(RestClient),
   },
 ];
 

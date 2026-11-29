@@ -61,6 +61,7 @@
 - **文本分析与命名风格转换**：字符/词数/行数/字节统计，支持主流编程命名法互转
 
 ### 网络工具
+- **REST API 调试器**：支持 GET/POST/PUT/PATCH/DELETE、Query 参数表、Bearer/Basic/API Key 鉴权、JSON/表单请求体与本地历史记录；Tauri 原生通道支持绕过浏览器 CORS 与自定义敏感标头（含离线 Mock 回显），支持直接粘贴或导入 DevTools cURL 并互转为 `cURL` / `fetch` / `axios` / Python / Go / Rust 代码
 - **HTTP 状态码参考**：全面收录 RFC 标准及 Nginx / Cloudflare 扩展 HTTP 状态码，提供高频速查、REST API 选码向导、常见成因、排查方案、可缓存/可重试标识与关联 Header 筛选
 - **CIDR / 子网计算器**：IPv4 / IPv6 CIDR 网段拆解、掩码与反掩码换算、32 位网络/主机二进制位图、子网切分及 IP 归属与网段重叠检测
 - **WebSocket & SSE 测试器**：支持 WebSocket 全双工消息收发、定时心跳保活、Hex 二进制帧调试，以及支持自定义 Headers 与 GET/POST 的 SSE 事件流与 AI 文本流聚合预览

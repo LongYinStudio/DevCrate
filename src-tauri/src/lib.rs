@@ -1,5 +1,7 @@
 pub mod port_scanner;
+pub mod http_client;
 
+use http_client::send_http_request;
 use port_scanner::{get_listening_ports, kill_process, scan_ports};
 
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
@@ -16,7 +18,8 @@ pub fn run() {
             greet,
             scan_ports,
             get_listening_ports,
-            kill_process
+            kill_process,
+            send_http_request
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
