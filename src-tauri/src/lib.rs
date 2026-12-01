@@ -1,6 +1,8 @@
 pub mod port_scanner;
 pub mod http_client;
+pub mod http_benchmark;
 
+use http_benchmark::{run_http_benchmark, stop_http_benchmark, BenchmarkControlState};
 use http_client::send_http_request;
 use port_scanner::{get_listening_ports, kill_process, scan_ports};
 
@@ -13,13 +15,16 @@ fn greet(name: &str) -> String {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .manage(BenchmarkControlState::default())
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
             greet,
             scan_ports,
             get_listening_ports,
             kill_process,
-            send_http_request
+            send_http_request,
+            run_http_benchmark,
+            stop_http_benchmark
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

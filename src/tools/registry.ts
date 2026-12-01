@@ -43,7 +43,8 @@ import {
   Timer,
   SlidersHorizontal,
   Braces,
-  Send
+  Send,
+  Activity
 } from 'lucide-vue-next';
 import type { CategoryInfo, ToolItem, CategoryId } from './types';
 
@@ -84,6 +85,7 @@ import HarViewer from './network/HarViewer.vue';
 import PortScanner from './network/PortScanner.vue';
 import WsSseTester from './network/WsSseTester.vue';
 import RestClient from './network/RestClient.vue';
+import HttpBenchmark from './network/HttpBenchmark.vue';
 import CidrCalculator from './network/CidrCalculator.vue';
 import HttpStatusCodes from './network/HttpStatusCodes.vue';
 
@@ -1060,6 +1062,33 @@ export const tools: ToolItem[] = [
       '网络测试',
     ],
     component: markRaw(RestClient),
+  },
+  {
+    id: 'http-benchmark',
+    categoryId: 'network',
+    nameKey: 'tools.httpBenchmark.name',
+    descKey: 'tools.httpBenchmark.desc',
+    icon: markRaw(Activity),
+    keywords: [
+      'benchmark',
+      'load',
+      'stress',
+      'wrk',
+      'hey',
+      'oha',
+      'ab',
+      'qps',
+      'rps',
+      'latency',
+      'p99',
+      'p95',
+      'http',
+      '压测',
+      '性能测试',
+      '并发',
+      '吞吐',
+    ],
+    component: markRaw(HttpBenchmark),
   },
 ];
 
