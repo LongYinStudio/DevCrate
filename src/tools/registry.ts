@@ -44,7 +44,8 @@ import {
   SlidersHorizontal,
   Braces,
   Send,
-  Activity
+  Activity,
+  Sigma
 } from 'lucide-vue-next';
 import type { CategoryInfo, ToolItem, CategoryId } from './types';
 
@@ -64,6 +65,7 @@ import ConfigFormatConverter from './converters/ConfigFormatConverter.vue';
 import FontSubsetter from './converters/FontSubsetter.vue';
 import DevUnitConverter from './converters/DevUnitConverter.vue';
 import JsonToTypesConverter from './converters/JsonToTypesConverter.vue';
+import FloatBitwiseLab from './converters/FloatBitwiseLab.vue';
 import UuidGenerator from './generators/UuidGenerator.vue';
 import HashGenerator from './generators/HashGenerator.vue';
 import CronParser from './generators/CronParser.vue';
@@ -491,6 +493,36 @@ export const tools: ToolItem[] = [
       '接口生成',
     ],
     component: markRaw(JsonToTypesConverter),
+  },
+  {
+    id: 'float-bitwise-lab',
+    categoryId: 'converters',
+    nameKey: 'tools.floatBitwise.name',
+    descKey: 'tools.floatBitwise.desc',
+    icon: markRaw(Sigma),
+    keywords: [
+      'ieee754',
+      'ieee 754',
+      'float',
+      'float32',
+      'float64',
+      'double',
+      'bitwise',
+      'bit',
+      'mantissa',
+      'exponent',
+      'ulp',
+      'subnormal',
+      'nan',
+      'popcount',
+      'clz',
+      '浮点数',
+      '位运算',
+      '精度丢失',
+      '尾数',
+      '指数',
+    ],
+    component: markRaw(FloatBitwiseLab),
   },
   {
     id: 'hash-generator',

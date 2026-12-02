@@ -28,6 +28,7 @@
 - **URL 编解码**：支持完整 URI 与组件参数模式，Query 参数实时解析
 
 ### 转换器
+- **IEEE-754 浮点数与位运算实验台**：支持 `float32` / `float64` 符号位/指数位/尾数位交互翻转、`BigInt` 二进有理精确十进制还原与 ULP 步进（直观拆解 `0.1 + 0.2 !== 0.3`），并集成 8~64 位位运算表达式求值与位矩阵
 - **JSON → TypeScript / Zod / Go / Rust / Pydantic 类型生成器**：粘贴 JSON / JSONC 响应数据，自动合并数组异构字段、识别可空属性及日期/UUID/URL 格式，一键生成 TypeScript 接口、Zod Schema、Go Struct、Rust Serde 结构体与 Python Pydantic 模型
 - **程序员单位与带宽耗时计算器**：支持 IEC (`GiB`)/SI (`GB`) 存储换算与差额对照、网络带宽矩阵与含协议损耗的文件传输耗时预估、CSS `px`/`rem`/`em`/`vw`/`vh` 互转及批量 `px → rem`、纳秒至周时间精度与 `Hz`/`FPS` 帧预算换算
 - **字体子集化 / 字体裁剪**：基于 HarfBuzz WASM 本地裁剪 TTF / OTF / WOFF / WOFF2 / TTC 字体，支持文本与源码字符提取、Unicode 范围与高频预设、缺失字形检测、字形表点选、可变字体轴固化/缩窄、OpenType 特性与 Hinting 优化、裁剪前后实时渲染对比及 `@font-face` / `unicode-range` / Base64 导出

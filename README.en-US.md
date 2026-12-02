@@ -28,6 +28,7 @@
 - **URL Encoder**: Full URI and component mode with real-time query parameter parsing
 
 ### Converters
+- **IEEE-754 Float & Bitwise Lab**: Interactive `float32` / `float64` bit layout flipper with exact `BigInt` dyadic decimal expansion and ULP stepping (explaining `0.1 + 0.2 !== 0.3`), plus an 8~64-bit bitwise expression evaluator and aligned bit matrix
 - **JSON → TypeScript / Zod / Go / Rust / Pydantic Type Generator**: Paste JSON / JSONC responses to merge heterogeneous array shapes, detect nullable fields & ISO datetime/UUID/URL formats, and emit TypeScript, Zod schemas, Go structs, Rust Serde structs, or Python Pydantic models
 - **Dev Unit & Bandwidth ETA Calculator**: Convert IEC (`GiB`) vs SI (`GB`) storage sizes, estimate file transfer ETA with protocol overhead across link speeds, convert CSS `px`/`rem`/`em`/`vw`/`vh` & batch `px → rem`, and compute sub-millisecond time & `Hz`/`FPS` frame budgets
 - **Font Subsetter & Trimmer**: Locally subset TTF / OTF / WOFF / WOFF2 / TTC fonts via HarfBuzz WASM with text & source file character extraction, Unicode range presets, missing glyph diagnostics, interactive glyph picker, variable font axis instancing, OpenType layout/hinting optimization, live before/after rendering comparison, and `@font-face` / `unicode-range` / Base64 export
