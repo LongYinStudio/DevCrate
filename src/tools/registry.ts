@@ -45,7 +45,8 @@ import {
   Braces,
   Send,
   Activity,
-  Sigma
+  Sigma,
+  Camera
 } from 'lucide-vue-next';
 import type { CategoryInfo, ToolItem, CategoryId } from './types';
 
@@ -66,6 +67,7 @@ import FontSubsetter from './converters/FontSubsetter.vue';
 import DevUnitConverter from './converters/DevUnitConverter.vue';
 import JsonToTypesConverter from './converters/JsonToTypesConverter.vue';
 import FloatBitwiseLab from './converters/FloatBitwiseLab.vue';
+import ExifInspector from './converters/ExifInspector.vue';
 import UuidGenerator from './generators/UuidGenerator.vue';
 import HashGenerator from './generators/HashGenerator.vue';
 import CronParser from './generators/CronParser.vue';
@@ -523,6 +525,42 @@ export const tools: ToolItem[] = [
       '指数',
     ],
     component: markRaw(FloatBitwiseLab),
+  },
+  {
+    id: 'exif-viewer',
+    categoryId: 'converters',
+    nameKey: 'tools.exifViewer.name',
+    descKey: 'tools.exifViewer.desc',
+    icon: markRaw(Camera),
+    keywords: [
+      'exif',
+      'xmp',
+      'iptc',
+      'icc',
+      'gps',
+      'metadata',
+      'photo',
+      'image',
+      'jpeg',
+      'png',
+      'webp',
+      'heic',
+      'avif',
+      'tiff',
+      'dng',
+      'privacy',
+      'strip',
+      'scrub',
+      'comfyui',
+      'stable diffusion',
+      '元数据',
+      '图片信息',
+      '照片',
+      '经纬度',
+      '隐私清理',
+      '无损抹除',
+    ],
+    component: markRaw(ExifInspector),
   },
   {
     id: 'hash-generator',

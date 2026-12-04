@@ -28,6 +28,7 @@
 - **URL Encoder**: Full URI and component mode with real-time query parameter parsing
 
 ### Converters
+- **Professional EXIF Metadata Viewer**: Offline byte-level inspector for JPEG / PNG / WebP / HEIC / AVIF / TIFF extracting EXIF IFD offsets, GPS telemetry, IFD1 embedded thumbnails, XMP / IPTC / ICC profiles, and Stable Diffusion / ComfyUI AI prompts, with privacy auditing and lossless metadata stripping
 - **IEEE-754 Float & Bitwise Lab**: Interactive `float32` / `float64` bit layout flipper with exact `BigInt` dyadic decimal expansion and ULP stepping (explaining `0.1 + 0.2 !== 0.3`), plus an 8~64-bit bitwise expression evaluator and aligned bit matrix
 - **JSON → TypeScript / Zod / Go / Rust / Pydantic Type Generator**: Paste JSON / JSONC responses to merge heterogeneous array shapes, detect nullable fields & ISO datetime/UUID/URL formats, and emit TypeScript, Zod schemas, Go structs, Rust Serde structs, or Python Pydantic models
 - **Dev Unit & Bandwidth ETA Calculator**: Convert IEC (`GiB`) vs SI (`GB`) storage sizes, estimate file transfer ETA with protocol overhead across link speeds, convert CSS `px`/`rem`/`em`/`vw`/`vh` & batch `px → rem`, and compute sub-millisecond time & `Hz`/`FPS` frame budgets
