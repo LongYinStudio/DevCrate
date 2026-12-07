@@ -1991,6 +1991,9 @@ export default {
     updateErrorNetwork: 'Failed to reach GitHub Releases.',
     shortcuts: 'Keyboard Shortcuts',
     shortcutSearchDesc: 'Quickly focus search bar across any view',
-    shortcutEscapeDesc: 'Clear search keyword or close modal'
+    shortcutEscapeDesc: 'Clear search keyword or close modal',
+    systemTrayTitle: 'Minimize to system tray on window close',
+    systemTrayDesc: 'Hide the main window to the system tray instead of quitting when clicking the close button',
+    systemTrayHint: 'Use "My Favorites" in the tray menu to launch starred tools, toggle window visibility, or quit DevCrate completely (left-click toggles window on Windows / macOS; Linux uses the tray menu).'
   }
 };

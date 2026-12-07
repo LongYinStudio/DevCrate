@@ -1,14 +1,18 @@
 <script setup lang="ts">
 import { onMounted, computed, ref, watch, onErrorCaptured } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { AlertCircle, RotateCcw } from 'lucide-vue-next';
 import AppSidebar from './components/layout/AppSidebar.vue';
 import AppHeader from './components/layout/AppHeader.vue';
 import AllToolsView from './components/layout/AllToolsView.vue';
 import SettingsView from './components/settings/SettingsView.vue';
-import { currentView, activeToolId, selectCategory } from './stores/app';
+import { currentView, activeToolId, favorites, selectCategory } from './stores/app';
 import { initTheme } from './stores/theme';
 import { initUpdater } from './stores/updater';
+import { initTrayBridge, syncTrayMenu, type TrayToolItem } from './stores/tray';
 import { getToolById } from './tools/registry';
+
+const { t, locale } = useI18n();
 
 const toolError = ref<string | null>(null);
 
@@ -17,8 +21,22 @@ const activeTool = computed(() => {
   return getToolById(activeToolId.value);
 });
 
+const favoriteTrayItems = computed<TrayToolItem[]>(() =>
+  favorites.value
+    .map((id) => getToolById(id))
+    .filter((tool): tool is NonNullable<typeof tool> => Boolean(tool))
+    .map((tool) => ({
+      id: tool.id,
+      name: t(tool.nameKey),
+    })),
+);
+
 watch([activeToolId, currentView], () => {
   toolError.value = null;
+});
+
+watch([favoriteTrayItems, locale], () => {
+  void syncTrayMenu(locale.value, favoriteTrayItems.value);
 });
 
 onErrorCaptured((err, _instance, info) => {
@@ -30,6 +48,7 @@ onErrorCaptured((err, _instance, info) => {
 onMounted(() => {
   initTheme();
   void initUpdater();
+  void initTrayBridge(locale.value, favoriteTrayItems.value);
 });
 </script>
 

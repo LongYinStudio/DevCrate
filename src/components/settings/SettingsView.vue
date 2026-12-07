@@ -14,9 +14,12 @@ import {
   CheckCircle2,
   AlertCircle,
   Sparkles,
+  PanelBottomClose,
 } from 'lucide-vue-next';
+import { isTauri } from '@tauri-apps/api/core';
 import AppLogo from '../common/AppLogo.vue';
 import { themeMode, setTheme, type ThemeMode } from '../../stores/theme';
+import { closeToTray, setCloseToTray } from '../../stores/tray';
 import { setLocale, type LocaleType } from '../../locales';
 import { openExternalLink } from '../../utils/openUrl';
 import {
@@ -229,6 +232,44 @@ function handleLocaleChange(loc: LocaleType) {
             <span v-if="locale === 'en-US'" class="text-xs font-bold text-blue-600">✓</span>
           </button>
         </div>
+      </section>
+
+      <!-- 系统托盘与窗口行为（桌面端） -->
+      <section
+        v-if="isTauri()"
+        class="p-6 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shadow-xs flex flex-col gap-4"
+      >
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-start gap-2.5">
+            <PanelBottomClose class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
+            <div>
+              <h2 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                {{ t('settings.systemTrayTitle') }}
+              </h2>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                {{ t('settings.systemTrayDesc') }}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            role="switch"
+            :aria-checked="closeToTray"
+            @click="setCloseToTray(!closeToTray)"
+            class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer"
+            :class="closeToTray ? 'bg-blue-600' : 'bg-zinc-300 dark:bg-zinc-600'"
+          >
+            <span
+              class="inline-block h-3.5 w-3.5 rounded-full bg-white shadow-xs transition-transform"
+              :class="closeToTray ? 'translate-x-4.5' : 'translate-x-1'"
+            />
+          </button>
+        </div>
+
+        <p class="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed bg-zinc-50 dark:bg-zinc-800/50 rounded-xl px-3 py-2">
+          {{ t('settings.systemTrayHint') }}
+        </p>
       </section>
 
       <!-- 快捷键指南 -->

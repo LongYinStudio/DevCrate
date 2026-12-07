@@ -1991,6 +1991,9 @@ export default {
     updateErrorNetwork: '检查更新失败，无法连接 GitHub。',
     shortcuts: '全局快捷键',
     shortcutSearchDesc: '在任意界面聚焦到搜索框快速查找工具',
-    shortcutEscapeDesc: '清除搜索关键词或关闭弹层'
+    shortcutEscapeDesc: '清除搜索关键词或关闭弹层',
+    systemTrayTitle: '关闭窗口时最小化到系统托盘',
+    systemTrayDesc: '点击窗口关闭按钮时隐藏到系统托盘后台驻留，而非直接退出程序',
+    systemTrayHint: '可通过托盘菜单中的「我的收藏」快速打开已收藏工具、显示/隐藏窗口或彻底退出 DevCrate（Windows / macOS 支持左键点击图标切换窗口，Linux 桌面由托盘菜单控制）。'
   }
 };
