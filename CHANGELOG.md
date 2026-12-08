@@ -2,6 +2,29 @@
 
 这个文件记录项目的主要发布变更。
 
+## [0.7.0] - 2026-12-08
+
+### Added
+
+- **新增 5 款开发者工具**：
+  - **JSON 转类型生成器 (`json-to-types`)**：
+    - 粘贴 JSON / JSONC 响应数据，自动合并数组异构字段、推断可空属性与日期 / UUID / URL 等语义格式，一键生成 TypeScript 接口、Zod Schema、Go Struct、Rust Serde 结构体与 Python Pydantic 模型。
+  - **REST API 调试器与 cURL 互转客户端 (`rest-client`)**：
+    - 支持 GET/POST/PUT/PATCH/DELETE、Query 参数表、Bearer / Basic / API Key 鉴权、JSON / 表单请求体与本地历史记录。
+    - 借助 Tauri Rust 原生 `reqwest` 通道绕过浏览器 CORS 并支持自定义敏感标头（内置离线 Mock 回显），支持直接粘贴/导入 DevTools cURL 并互转为 `cURL` / `fetch` / `axios` / Python / Go / Rust 代码片段。
+  - **HTTP 并发压测器 (`http-benchmark`)**：
+    - 基于 Tauri Rust 原生异步引擎的多协程 HTTP 压测工具（类 `wrk` / `hey`），支持固定请求数或固定时长、Keep-Alive 连接池与实时进度反馈。
+    - 精准统计 QPS、带宽、P50 / P90 / P95 / P99 延迟分位数与 10 分桶直方图、状态码与错误明细，并支持导出 Markdown 报告及等价 `hey` / `oha` CLI 命令。
+  - **IEEE-754 浮点数与位运算实验台 (`float-bitwise-lab`)**：
+    - 支持 `float32` / `float64` 符号位、指数位与尾数位交互式翻转、基于 `BigInt` 的二进有理精确十进制还原与 `-1 / +1 ULP` 步进（直观拆解 `0.1 + 0.2 !== 0.3`）。
+    - 集成 8 / 16 / 32 / 64 位位运算表达式求值器（支持 `~`、`&`、`|`、`^`、移位及 `popcnt` / `clz` / `ctz` / `rotl` / `rotr` / `bswap`）与 A / B / Result 对齐交互位矩阵。
+  - **专业 EXIF 元数据查看器 (`exif-viewer`)**：
+    - 纯本地逐字节解析 JPEG / PNG / WebP / HEIC / AVIF / TIFF 中的 TIFF IFD 标签与文件偏移、GPS 遥测定位与 WGS84 坐标网格、`IFD1` 内嵌缩略图、XMP / IPTC / ICC 色彩配置及 Stable Diffusion / ComfyUI AI 生成参数。
+    - 提供隐私风险自动审计、JSON / CSV 报告导出及支持保留 ICC 色彩配置的无损隐私元数据剥离导出。
+- **新增桌面端系统托盘集成**：
+  - 启用 Tauri 2 `tray-icon` 特性并基于 RGBA 抗锯齿距离场遮罩生成圆角系统托盘图标。
+  - 托盘菜单内置「我的收藏」子菜单与界面语言实时同步，并在桌面端设置页新增「关闭窗口时最小化到系统托盘」开关。
+
 ## [0.6.0] - 2026-11-26
 
 ### Added
