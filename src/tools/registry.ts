@@ -46,7 +46,8 @@ import {
   Send,
   Activity,
   Sigma,
-  Camera
+  Camera,
+  Palette
 } from 'lucide-vue-next';
 import type { CategoryInfo, ToolItem, CategoryId } from './types';
 
@@ -68,6 +69,7 @@ import DevUnitConverter from './converters/DevUnitConverter.vue';
 import JsonToTypesConverter from './converters/JsonToTypesConverter.vue';
 import FloatBitwiseLab from './converters/FloatBitwiseLab.vue';
 import ExifInspector from './converters/ExifInspector.vue';
+import ColorStudio from './converters/ColorStudio.vue';
 import UuidGenerator from './generators/UuidGenerator.vue';
 import HashGenerator from './generators/HashGenerator.vue';
 import CronParser from './generators/CronParser.vue';
@@ -561,6 +563,40 @@ export const tools: ToolItem[] = [
       '无损抹除',
     ],
     component: markRaw(ExifInspector),
+  },
+  {
+    id: 'color-studio',
+    categoryId: 'converters',
+    nameKey: 'tools.colorStudio.name',
+    descKey: 'tools.colorStudio.desc',
+    icon: markRaw(Palette),
+    keywords: [
+      'color',
+      'colour',
+      'hex',
+      'rgb',
+      'rgba',
+      'hsl',
+      'hsv',
+      'hsb',
+      'oklch',
+      'cmyk',
+      'palette',
+      'swatch',
+      'tailwind',
+      'wcag',
+      'apca',
+      'contrast',
+      'eyedropper',
+      '颜色',
+      '色彩',
+      '取色器',
+      '调色板',
+      '色阶',
+      '对比度',
+      '配色',
+    ],
+    component: markRaw(ColorStudio),
   },
   {
     id: 'hash-generator',
