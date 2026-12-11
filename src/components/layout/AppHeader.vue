@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue';
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Search, Sun, Moon, Laptop, Languages, X, PanelLeft, Github } from 'lucide-vue-next';
-import { searchQuery, currentView, isSidebarCollapsed } from '../../stores/app';
+import { Search, Sun, Moon, Laptop, Languages, PanelLeft, Github } from 'lucide-vue-next';
+import { isSidebarCollapsed, openSearch } from '../../stores/app';
 import { themeMode, toggleTheme } from '../../stores/theme';
 import { setLocale } from '../../locales';
 import { openExternalLink } from '../../utils/openUrl';
@@ -10,50 +10,19 @@ import { GITHUB_REPO_SLUG } from '../../utils/appInfo';
 
 const { t, locale } = useI18n();
 
-const searchInputRef = ref<HTMLInputElement | null>(null);
-
-function handleKeydown(e: KeyboardEvent) {
-  // 监听 Ctrl+K 或 ⌘+K 聚焦搜索框
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-    e.preventDefault();
-    searchInputRef.value?.focus();
-    searchInputRef.value?.select();
-  }
-  // 监听 Esc 键清空搜索
-  if (e.key === 'Escape' && document.activeElement === searchInputRef.value) {
-    searchQuery.value = '';
-    searchInputRef.value?.blur();
-  }
-}
-
-function handleSearchInput() {
-  if (searchQuery.value.trim() && currentView.value === 'tool') {
-    currentView.value = 'all';
-  }
-}
-
-function clearSearch() {
-  searchQuery.value = '';
-  searchInputRef.value?.focus();
-}
+const isMac = computed(() =>
+  typeof navigator !== 'undefined' && /mac|iphone|ipad|ipod/i.test(navigator.userAgent),
+);
 
 function toggleLanguage() {
   const nextLang = locale.value === 'zh-CN' ? 'en-US' : 'zh-CN';
   setLocale(nextLang);
 }
-
-onMounted(() => {
-  window.addEventListener('keydown', handleKeydown);
-});
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleKeydown);
-});
 </script>
 
 <template>
   <header class="flex items-center justify-between px-5 h-14 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md select-none shrink-0 z-10">
-    <!-- 左侧：侧边栏唤起按钮 + 搜索栏 -->
+    <!-- 左侧：侧边栏唤起按钮 + 快捷搜索触发栏 -->
     <div class="flex items-center gap-2.5">
       <button
         v-if="isSidebarCollapsed"
@@ -65,38 +34,27 @@ onUnmounted(() => {
         <PanelLeft class="w-4 h-4" />
       </button>
 
-      <!-- 搜索栏 -->
-      <div class="relative w-72 sm:w-80">
-      <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
-      <input
-        ref="searchInputRef"
-        v-model="searchQuery"
-        @input="handleSearchInput"
-        type="text"
-        :placeholder="t('common.searchPlaceholder')"
-        class="w-full pl-9 pr-14 py-1.5 text-xs rounded-xl bg-zinc-100/90 dark:bg-zinc-800/90 border border-zinc-200/60 dark:border-zinc-700/60 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
-      />
-      <!-- 清空按钮 或 快捷键提示 -->
-      <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center">
-        <button
-          v-if="searchQuery"
-          type="button"
-          @click="clearSearch"
-          class="p-0.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded cursor-pointer"
-        >
-          <X class="w-3.5 h-3.5" />
-        </button>
+      <!-- 快捷搜索弹出层触发按钮 -->
+      <button
+        type="button"
+        @click="openSearch"
+        class="group flex items-center justify-between gap-3 w-64 sm:w-72 md:w-80 px-3 py-1.5 rounded-xl bg-zinc-100/85 hover:bg-zinc-100 dark:bg-zinc-800/75 dark:hover:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700/70 hover:border-blue-400/60 dark:hover:border-blue-500/50 text-left transition-all duration-150 cursor-pointer shadow-2xs"
+      >
+        <span class="flex items-center gap-2.5 min-w-0">
+          <Search class="w-3.5 h-3.5 shrink-0 text-zinc-400 group-hover:text-blue-500 transition-colors" />
+          <span class="text-xs text-zinc-400 dark:text-zinc-500 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 truncate transition-colors">
+            {{ t('searchModal.triggerPlaceholder') }}
+          </span>
+        </span>
         <kbd
-          v-else
-          class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 dark:text-zinc-500 bg-zinc-200/60 dark:bg-zinc-700/60 rounded border border-zinc-300/60 dark:border-zinc-600/60"
+          class="hidden sm:inline-flex items-center gap-0.5 shrink-0 px-1.5 py-0.5 text-[10px] font-mono font-medium text-zinc-400 dark:text-zinc-500 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 bg-white/80 dark:bg-zinc-900/70 rounded-md border border-zinc-200/80 dark:border-zinc-700/80 shadow-2xs transition-colors"
         >
-          ⌘K
+          {{ isMac ? '⌘K' : 'Ctrl K' }}
         </kbd>
-      </div>
+      </button>
     </div>
-  </div>
 
-  <!-- 右侧操作区：语言切换 & 主题切换 -->
+    <!-- 右侧操作区：GitHub、语言切换 & 主题切换 -->
     <div class="flex items-center gap-2">
       <!-- GitHub 开源仓库 -->
       <button

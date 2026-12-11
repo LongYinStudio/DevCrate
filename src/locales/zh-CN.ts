@@ -32,6 +32,21 @@ export default {
     backToAll: '全部工具',
     allToolsCount: '共 {count} 款工具'
   },
+  searchModal: {
+    triggerPlaceholder: '搜索工具、功能或关键词...',
+    placeholder: '搜索工具名称、用途或关键字（支持多词空格组合）...',
+    recent: '最近使用',
+    favorites: '我的收藏',
+    moreTools: '更多工具',
+    allTools: '全部工具',
+    results: '匹配结果',
+    emptyTitle: '没有找到匹配的工具',
+    emptyDesc: '换个关键词试试，例如 json、base64、curl、exif 或 cron',
+    navigate: '切换',
+    open: '打开',
+    close: '关闭',
+    matchCount: '共 {count} 项'
+  },
   categories: {
     all: '全部工具',
     favorites: '我的收藏',
@@ -1990,8 +2005,8 @@ export default {
     updateErrorTimeout: '检查更新超时，请检查网络连接。',
     updateErrorNetwork: '检查更新失败，无法连接 GitHub。',
     shortcuts: '全局快捷键',
-    shortcutSearchDesc: '在任意界面聚焦到搜索框快速查找工具',
-    shortcutEscapeDesc: '清除搜索关键词或关闭弹层',
+    shortcutSearchDesc: '在任意界面打开快捷搜索弹出层',
+    shortcutEscapeDesc: '关闭快捷搜索弹出层或当前弹层',
     systemTrayTitle: '关闭窗口时最小化到系统托盘',
     systemTrayDesc: '点击窗口关闭按钮时隐藏到系统托盘后台驻留，而非直接退出程序',
     systemTrayHint: '可通过托盘菜单中的「我的收藏」快速打开已收藏工具、显示/隐藏窗口或彻底退出 DevCrate（Windows / macOS 支持左键点击图标切换窗口，Linux 桌面由托盘菜单控制）。'

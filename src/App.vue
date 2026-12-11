@@ -5,6 +5,7 @@ import { AlertCircle, RotateCcw } from 'lucide-vue-next';
 import AppSidebar from './components/layout/AppSidebar.vue';
 import AppHeader from './components/layout/AppHeader.vue';
 import AllToolsView from './components/layout/AllToolsView.vue';
+import SearchModal from './components/layout/SearchModal.vue';
 import SettingsView from './components/settings/SettingsView.vue';
 import { currentView, activeToolId, favorites, selectCategory } from './stores/app';
 import { initTheme } from './stores/theme';
@@ -101,5 +102,8 @@ onMounted(() => {
         <AllToolsView v-else />
       </main>
     </div>
+
+    <!-- 全局快捷搜索弹出层 -->
+    <SearchModal />
   </div>
 </template>

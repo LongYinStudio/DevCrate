@@ -7,7 +7,6 @@ import type { ToolItem } from '../../tools/types';
 import {
   currentView,
   activeCategoryId,
-  searchQuery,
   favorites,
   toggleFavorite,
   isFavorite,
@@ -18,9 +17,6 @@ const { t, locale } = useI18n();
 
 // 当前视图标题
 const viewTitle = computed(() => {
-  if (searchQuery.value.trim()) {
-    return `${locale.value.startsWith('zh') ? '搜索' : 'Search'}: "${searchQuery.value.trim()}"`;
-  }
   if (currentView.value === 'favorites') {
     return t('categories.favorites');
   }
@@ -33,27 +29,13 @@ const viewTitle = computed(() => {
 
 // 过滤后的工具列表
 const filteredTools = computed(() => {
-  let list = tools;
-
-  // 1. 分类过滤
   if (currentView.value === 'favorites') {
-    list = list.filter(item => favorites.value.includes(item.id));
-  } else if (currentView.value === 'category' && activeCategoryId.value !== 'all') {
-    list = list.filter(item => item.categoryId === activeCategoryId.value);
+    return tools.filter(item => favorites.value.includes(item.id));
   }
-
-  // 2. 搜索过滤
-  const q = searchQuery.value.trim().toLowerCase();
-  if (q) {
-    list = list.filter(item => {
-      const name = t(item.nameKey).toLowerCase();
-      const desc = t(item.descKey).toLowerCase();
-      const matchKeyword = item.keywords.some(k => k.toLowerCase().includes(q));
-      return name.includes(q) || desc.includes(q) || matchKeyword;
-    });
+  if (currentView.value === 'category' && activeCategoryId.value !== 'all') {
+    return tools.filter(item => item.categoryId === activeCategoryId.value);
   }
-
-  return list;
+  return tools;
 });
 
 function handleOpenTool(tool: ToolItem) {
@@ -93,7 +75,11 @@ function handleFavoriteClick(e: MouseEvent, toolId: string) {
           {{ t('common.noResults') }}
         </div>
         <div class="text-xs text-zinc-400 dark:text-zinc-500 mt-1">
-          {{ locale.startsWith('zh') ? '尝试不同的关键词搜索，或清除搜索条件' : 'Try different keywords or clear the search query' }}
+          {{
+            currentView === 'favorites'
+              ? (locale.startsWith('zh') ? '点击任意工具卡片右上角的星标即可添加到我的收藏' : 'Click the star icon on any tool card to add it to favorites')
+              : (locale.startsWith('zh') ? '当前分类下暂无工具' : 'No tools available in this category')
+          }}
         </div>
       </div>
 

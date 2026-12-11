@@ -32,6 +32,21 @@ export default {
     backToAll: 'All Tools',
     allToolsCount: '{count} tools available'
   },
+  searchModal: {
+    triggerPlaceholder: 'Search tools or keywords...',
+    placeholder: 'Search tools by name, description, or keywords (space-separated)...',
+    recent: 'Recently Used',
+    favorites: 'Favorites',
+    moreTools: 'More Tools',
+    allTools: 'All Tools',
+    results: 'Search Results',
+    emptyTitle: 'No matching tools found',
+    emptyDesc: 'Try another keyword such as json, base64, curl, exif, or cron',
+    navigate: 'Navigate',
+    open: 'Open',
+    close: 'Close',
+    matchCount: '{count} items'
+  },
   categories: {
     all: 'All Tools',
     favorites: 'Favorites',
@@ -1990,8 +2005,8 @@ export default {
     updateErrorTimeout: 'Update check timed out. Please verify your network connection.',
     updateErrorNetwork: 'Failed to reach GitHub Releases.',
     shortcuts: 'Keyboard Shortcuts',
-    shortcutSearchDesc: 'Quickly focus search bar across any view',
-    shortcutEscapeDesc: 'Clear search keyword or close modal',
+    shortcutSearchDesc: 'Open quick search palette across any view',
+    shortcutEscapeDesc: 'Close search palette or active modal',
     systemTrayTitle: 'Minimize to system tray on window close',
     systemTrayDesc: 'Hide the main window to the system tray instead of quitting when clicking the close button',
     systemTrayHint: 'Use "My Favorites" in the tray menu to launch starred tools, toggle window visibility, or quit DevCrate completely (left-click toggles window on Windows / macOS; Linux uses the tray menu).'
