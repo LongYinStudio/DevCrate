@@ -47,7 +47,8 @@ import {
   Activity,
   Sigma,
   Camera,
-  Palette
+  Palette,
+  BookType
 } from 'lucide-vue-next';
 import type { CategoryInfo, ToolItem, CategoryId } from './types';
 
@@ -70,6 +71,7 @@ import JsonToTypesConverter from './converters/JsonToTypesConverter.vue';
 import FloatBitwiseLab from './converters/FloatBitwiseLab.vue';
 import ExifInspector from './converters/ExifInspector.vue';
 import ColorStudio from './converters/ColorStudio.vue';
+import ChineseConverter from './converters/ChineseConverter.vue';
 import UuidGenerator from './generators/UuidGenerator.vue';
 import HashGenerator from './generators/HashGenerator.vue';
 import CronParser from './generators/CronParser.vue';
@@ -597,6 +599,40 @@ export const tools: ToolItem[] = [
       '配色',
     ],
     component: markRaw(ColorStudio),
+  },
+  {
+    id: 'chinese-converter',
+    categoryId: 'converters',
+    nameKey: 'tools.chineseConverter.name',
+    descKey: 'tools.chineseConverter.desc',
+    icon: markRaw(BookType),
+    keywords: [
+      'chinese',
+      'simplified',
+      'traditional',
+      'opencc',
+      'pinyin',
+      'polyphone',
+      'surname',
+      'rmb',
+      'currency',
+      'uppercase',
+      'slug',
+      '中文',
+      '简体',
+      '繁体',
+      '简繁转换',
+      '台湾正体',
+      '香港繁体',
+      '拼音',
+      '首字母',
+      '多音字',
+      '姓氏',
+      '人民币',
+      '金额大写',
+      '财务大写',
+    ],
+    component: markRaw(ChineseConverter),
   },
   {
     id: 'hash-generator',

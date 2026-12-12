@@ -26,9 +26,15 @@ importers:
       lucide-vue-next:
         specifier: ^1.0.0
         version: 1.0.0(vue@3.5.44(typescript@6.0.3))
+      opencc-js:
+        specifier: ^1.4.2
+        version: 1.4.2
       pinia:
         specifier: ^4.1.0
         version: 4.1.0(@vue/devtools-api@6.6.4)(typescript@6.0.3)(vue@3.5.44(typescript@6.0.3))
+      pinyin-pro:
+        specifier: ^3.29.5
+        version: 3.29.5
       tailwindcss:
         specifier: ^4.3.3
         version: 4.3.3
@@ -652,6 +658,9 @@ packages:
   nostics@1.3.0:
     resolution: {integrity: sha512-wzRsrJwNlFbqIRQt8aCeL2WE8USip/uuvGSOZV1D02CxX8ABTMbw8IywKjH7yWHETMXbWJI4OBpihg9rmz2Vyg==}
 
+  opencc-js@1.4.2:
+    resolution: {integrity: sha512-EdcspgdROiCCZDM+jZR6Pa670xW+EW2QhctPBQ8gRjg6lrx4IHEl+2s+kt5izk/TkxVRgdWuFgaGkaEdIUfdaw==}
+
   path-browserify@1.0.1:
     resolution: {integrity: sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g==}
 
@@ -671,6 +680,9 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
+
+  pinyin-pro@3.29.5:
+    resolution: {integrity: sha512-Fk5YoRmtdHqJWqAuzYVG/NzvzeCbaG+ZEwbY6Nbps3QAIrvQQEtcm49frcyCM8i2b5najnzPDtYqrHRYTTiuwQ==}
 
   postcss@8.5.31:
     resolution: {integrity: sha512-YUbWYCgErwnMAVkjUnYa+KlMBzGpHwiIt/DE7f0G33AuX2LH9UcTk6KgWxd3zRU+pN3u/C+Xl3EnMLM4Hea7Sg==}
@@ -1219,6 +1231,8 @@ snapshots:
 
   nostics@1.3.0: {}
 
+  opencc-js@1.4.2: {}
+
   path-browserify@1.0.1: {}
 
   picocolors@1.1.1: {}
@@ -1232,6 +1246,8 @@ snapshots:
       vue: 3.5.44(typescript@6.0.3)
     optionalDependencies:
       typescript: 6.0.3
+
+  pinyin-pro@3.29.5: {}
 
   postcss@8.5.31:
     dependencies:

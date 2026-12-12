@@ -28,6 +28,7 @@
 - **URL 编解码**：支持完整 URI 与组件参数模式，Query 参数实时解析
 
 ### 转换器
+- **中文开发常用转换（简繁 / 拼音 / 金额大写）**：集成 OpenCC 简繁与港台地区惯用词互转（带差异高亮）、`pinyin-pro` 汉字转拼音（多音词识别、百家姓模式、首字母、Ruby 注音与开发 Slug）及高精度人民币财务金额大写双向互转与票据拆位核对
 - **颜色转换与调色板工作台**：支持 `HEX` / `RGB` / `HSL` / `OKLCH` / `HSV` / `CMYK` / Android / SwiftUI 互转、2D 拾色板与屏幕吸色、最接近 Tailwind 色值匹配、OKLCH 50–950 感知色阶与 Tailwind v4 `@theme` / CSS 变量导出，以及 WCAG 2.1 & APCA 无障碍对比度校验与达标色一键推荐
 - **专业 EXIF 元数据查看器**：纯本地逐字节解析 JPEG / PNG / WebP / HEIC / AVIF / TIFF 的 EXIF IFD 标签偏移、GPS 遥测定位、IFD1 内嵌缩略图、XMP / IPTC / ICC 色彩配置及 Stable Diffusion / ComfyUI 提示词，提供隐私风险审计并支持无损抹除敏感元数据导出
 - **IEEE-754 浮点数与位运算实验台**：支持 `float32` / `float64` 符号位/指数位/尾数位交互翻转、`BigInt` 二进有理精确十进制还原与 ULP 步进（直观拆解 `0.1 + 0.2 !== 0.3`），并集成 8~64 位位运算表达式求值与位矩阵

@@ -28,6 +28,7 @@
 - **URL Encoder**: Full URI and component mode with real-time query parameter parsing
 
 ### Converters
+- **Chinese Dev Utilities (OpenCC / Pinyin / RMB)**: Offline Simplified/Traditional Chinese & regional phrase conversion (OpenCC with inline diff highlights), Hanzi-to-Pinyin (`pinyin-pro` with polyphone detection, surname mode, initials, Ruby annotations, and slugs), and high-precision bidirectional RMB financial uppercase conversion with accounting ledger breakdown
 - **Color Converter & Palette Studio**: Interactive 2D picker and screen eyedropper converting across `HEX`, `RGB`, `HSL`, `OKLCH`, `HSV`, `CMYK`, Android, and SwiftUI, with nearest Tailwind token matching, OKLCH 50–950 scale generation (`@theme` / CSS Variables / JSON), and WCAG 2.1 / APCA contrast checker with one-click accessible shade suggestions
 - **Professional EXIF Metadata Viewer**: Offline byte-level inspector for JPEG / PNG / WebP / HEIC / AVIF / TIFF extracting EXIF IFD offsets, GPS telemetry, IFD1 embedded thumbnails, XMP / IPTC / ICC profiles, and Stable Diffusion / ComfyUI AI prompts, with privacy auditing and lossless metadata stripping
 - **IEEE-754 Float & Bitwise Lab**: Interactive `float32` / `float64` bit layout flipper with exact `BigInt` dyadic decimal expansion and ULP stepping (explaining `0.1 + 0.2 !== 0.3`), plus an 8~64-bit bitwise expression evaluator and aligned bit matrix
