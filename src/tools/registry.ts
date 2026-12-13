@@ -48,7 +48,8 @@ import {
   Sigma,
   Camera,
   Palette,
-  BookType
+  BookType,
+  Award
 } from 'lucide-vue-next';
 import type { CategoryInfo, ToolItem, CategoryId } from './types';
 
@@ -84,6 +85,7 @@ import SystemdServiceGenerator from './generators/SystemdServiceGenerator.vue';
 import SystemdTimerGenerator from './generators/SystemdTimerGenerator.vue';
 import FirewallRuleGenerator from './generators/FirewallRuleGenerator.vue';
 import EditorConfigPrettierGenerator from './generators/EditorConfigPrettierGenerator.vue';
+import SvgBadgeGenerator from './generators/SvgBadgeGenerator.vue';
 import TextInspector from './text/TextInspector.vue';
 import RegexTester from './text/RegexTester.vue';
 import HtmlStripper from './text/HtmlStripper.vue';
@@ -915,6 +917,32 @@ export const tools: ToolItem[] = [
       '换行符',
     ],
     component: markRaw(EditorConfigPrettierGenerator),
+  },
+  {
+    id: 'svg-badge-generator',
+    categoryId: 'generators',
+    nameKey: 'tools.svgBadge.name',
+    descKey: 'tools.svgBadge.desc',
+    icon: markRaw(Award),
+    keywords: [
+      'badge',
+      'shields',
+      'shields.io',
+      'svg',
+      'readme',
+      'markdown',
+      'github',
+      'label',
+      'status',
+      'tag',
+      'png',
+      '徽章',
+      '标签',
+      '开源徽章',
+      '文档',
+      '矢量',
+    ],
+    component: markRaw(SvgBadgeGenerator),
   },
   {
     id: 'text-inspector',

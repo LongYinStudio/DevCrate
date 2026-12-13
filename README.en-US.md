@@ -44,6 +44,7 @@
 - **Unix Timestamp**: Real-time clock, seconds/milliseconds to Local/UTC/ISO 8601 conversion
 
 ### Generators
+- **Offline SVG Badge Generator (Shields.io Style)**: Offline composer for single badges and README badge rows across 5 styles (`flat`, `flat-square`, `plastic`, `for-the-badge`, `social`) with 20+ built-in vector logos, CJK-aware text width sizing, auto-contrast typography, and export to Inline SVG, Offline/Shields Markdown, HTML, and 3x Retina PNG
 - **`.editorconfig` + Prettier Style Co-Generator**: Co-generate synced `.editorconfig`, `.prettierrc` (JSON/YAML/MJS), and `.prettierignore` with shared indent/EOL sync, per-file glob overrides, live formatted TypeScript preview, Markdown/Makefile conflict diagnostics, config import, and `.zip` bundle export
 - **Linux Firewall Rule Generator (`ufw` / `firewalld` / `iptables`)**: Visual builder for port allow/deny rules, IPv4/IPv6 CIDR allowlists/blocklists, rate-limiting protection, and NAT port forwarding with unified multi-engine command generation, `.sh` export, ops/rollback snippets, and live SSH lockout prevention guard
 - **Systemd `.timer` & `OnCalendar` Predictor**: Visual Linux `.timer` & companion `.service` builder featuring `OnCalendar` syntax parsing, Crontab conversion, next-10-runs trigger forecast timeline, `AccuracySec`/`RandomizedDelaySec` jitter options, `.timer` import, and `systemctl list-timers` / `systemd-analyze calendar` commands
