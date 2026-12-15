@@ -44,6 +44,7 @@
 - **Unix 时间戳转换**：实时时钟、秒与毫秒时间戳、本地时间与 UTC/ISO 8601 双向换算
 
 ### 生成器
+- **Linux `.desktop` & macOS LaunchAgent 生成器**：可视化生成 Linux Freedesktop 桌面快捷方式 / 开机自启（`.desktop`）与 macOS `launchd` 后台任务 / 定时守护进程（`.plist`），支持 `Exec` 传参占位符、`Desktop Actions` / `MimeType` 关联、`ProgramArguments` 自动分词、`StartCalendarInterval` / `WatchPaths`、现有配置文件导入反解、规则体检及 `desktop-file-validate` / `launchctl` 部署命令生成
 - **SVG 徽章离线生成器（Shields.io 风格）**：纯本地生成 `flat` / `flat-square` / `plastic` / `for-the-badge` / `social` 5 种风格矢量徽章与多徽章墙，内置 20+ 常用技术栈图标、中英文混排自适应宽度与自动对比度文字色，支持一键导出 Inline SVG、离线 Data URI / Shields.io Markdown、HTML 与 `@3x` 高清 PNG
 - **`.editorconfig` + Prettier 代码风格协同生成器**：同步生成规范的 `.editorconfig`、`.prettierrc`（JSON/YAML/MJS）与 `.prettierignore`，支持缩进与换行符全局协同、分语言/文件例外规则、Live 格式化效果预览、Markdown/Makefile 冲突检测及一键打包 `.zip` 导出
 - **Linux 防火墙规则生成器（`ufw` / `firewalld` / `iptables`）**：可视化配置端口放行/拦截、来源 IP/CIDR 白名单与黑名单、防爆破限速及 NAT 端口转发规则，支持三引擎命令一键切换生成、`.sh` 脚本导出、常见运维/应急回滚命令及实时 SSH 端口防断连校验与一键补全

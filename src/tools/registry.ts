@@ -49,7 +49,8 @@ import {
   Camera,
   Palette,
   BookType,
-  Award
+  Award,
+  AppWindow
 } from 'lucide-vue-next';
 import type { CategoryInfo, ToolItem, CategoryId } from './types';
 
@@ -86,6 +87,7 @@ import SystemdTimerGenerator from './generators/SystemdTimerGenerator.vue';
 import FirewallRuleGenerator from './generators/FirewallRuleGenerator.vue';
 import EditorConfigPrettierGenerator from './generators/EditorConfigPrettierGenerator.vue';
 import SvgBadgeGenerator from './generators/SvgBadgeGenerator.vue';
+import LaunchDesktopGenerator from './generators/LaunchDesktopGenerator.vue';
 import TextInspector from './text/TextInspector.vue';
 import RegexTester from './text/RegexTester.vue';
 import HtmlStripper from './text/HtmlStripper.vue';
@@ -943,6 +945,35 @@ export const tools: ToolItem[] = [
       '矢量',
     ],
     component: markRaw(SvgBadgeGenerator),
+  },
+  {
+    id: 'launch-desktop-generator',
+    categoryId: 'generators',
+    nameKey: 'tools.launchDesktop.name',
+    descKey: 'tools.launchDesktop.desc',
+    icon: markRaw(AppWindow),
+    keywords: [
+      'desktop',
+      '.desktop',
+      'linux',
+      'autostart',
+      'xdg',
+      'freedesktop',
+      'startupwmclass',
+      'mime',
+      'launchd',
+      'launchagent',
+      'launchdaemon',
+      'plist',
+      'launchctl',
+      'macos',
+      '桌面快捷方式',
+      '启动器',
+      '开机自启',
+      '后台任务',
+      '定时任务',
+    ],
+    component: markRaw(LaunchDesktopGenerator),
   },
   {
     id: 'text-inspector',

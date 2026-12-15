@@ -44,6 +44,7 @@
 - **Unix Timestamp**: Real-time clock, seconds/milliseconds to Local/UTC/ISO 8601 conversion
 
 ### Generators
+- **Linux `.desktop` & macOS LaunchAgent Generator**: Visual builder for Linux Freedesktop `.desktop` application launchers & XDG autostart entries and macOS `launchd` `.plist` agents/daemons, featuring `Desktop Actions` / `MimeType` associations, shell argument tokenization, `StartCalendarInterval` / `WatchPaths`, existing file import, static spec linting, and `desktop-file-validate` / `launchctl` install commands
 - **Offline SVG Badge Generator (Shields.io Style)**: Offline composer for single badges and README badge rows across 5 styles (`flat`, `flat-square`, `plastic`, `for-the-badge`, `social`) with 20+ built-in vector logos, CJK-aware text width sizing, auto-contrast typography, and export to Inline SVG, Offline/Shields Markdown, HTML, and 3x Retina PNG
 - **`.editorconfig` + Prettier Style Co-Generator**: Co-generate synced `.editorconfig`, `.prettierrc` (JSON/YAML/MJS), and `.prettierignore` with shared indent/EOL sync, per-file glob overrides, live formatted TypeScript preview, Markdown/Makefile conflict diagnostics, config import, and `.zip` bundle export
 - **Linux Firewall Rule Generator (`ufw` / `firewalld` / `iptables`)**: Visual builder for port allow/deny rules, IPv4/IPv6 CIDR allowlists/blocklists, rate-limiting protection, and NAT port forwarding with unified multi-engine command generation, `.sh` export, ops/rollback snippets, and live SSH lockout prevention guard
