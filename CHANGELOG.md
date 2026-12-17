@@ -2,6 +2,26 @@
 
 这个文件记录项目的主要发布变更。
 
+## [0.8.0] - 2026-12-17
+
+### Added
+
+- **新增 5 款开发者工具**：
+  - **局域网设备扫描（`lan-scanner`）**：
+    - 基于 Tauri Rust 原生异步引擎的无特权局域网扫描与服务发现工具，自动识别本机网卡与 `/24` 网段、并发 TCP Knock 扫段（识别开放端口及 `ConnectionRefused` 存活主机）、扫描前后 ARP 邻接表比对获取 MAC 与 IEEE OUI 厂商、纯 Rust mDNS（UDP 5353）主机名解析。
+    - 支持抓取 SSH Banner / HTTP Server 与网页标题、一键打开内网 Web 控制台及导出 Markdown / CSV / JSON 资产清单。
+  - **Linux `.desktop` & macOS LaunchAgent 生成器 (`launch-desktop-generator`)**：
+    - 可视化生成 Linux Freedesktop `.desktop` 桌面快捷方式/自启项与 macOS `launchd` `.plist` 守护进程配置。
+    - 支持 `Exec` 传参占位符、`Desktop Actions` / `MimeType`、`ProgramArguments` 自动分词、`StartCalendarInterval` / `WatchPaths`、现有配置导入反解、规则体检及 `desktop-file-validate` / `launchctl` 部署命令生成。
+  - **SVG 徽章离线生成器 (`svg-badge-generator`)**：
+    - 纯本地生成 `flat` / `flat-square` / `plastic` / `for-the-badge` / `social` 5 种 Shields.io 风格矢量徽章与多徽章墙，内置 20+ 技术栈图标、中英文混排自适应宽度与自动对比度文字色，支持导出 Inline SVG、离线 Data URI / Shields.io Markdown、HTML 与 `@3x` 高清 PNG。
+  - **中文开发常用转换 (`chinese-converter`)**：
+    - 集成 OpenCC 简繁与港台地区惯用词互转（带差异高亮）、`pinyin-pro` 汉字转拼音（多音词识别、百家姓模式、首字母、Ruby 注音与开发 Slug）及高精度人民币财务金额大写双向互转与票据拆位核对。
+  - **颜色转换与调色板工作台 (`color-studio`)**：
+    - 支持 `HEX` / `RGB` / `HSL` / `OKLCH` / `HSV` / `CMYK` / Android / SwiftUI 互转、2D 拾色板与屏幕吸色、最接近 Tailwind 色值匹配、OKLCH 50–950 感知色阶与 Tailwind v4 `@theme` / CSS 变量导出，以及 WCAG 2.1 & APCA 无障碍对比度校验与达标色一键推荐。
+- **全局搜索升级为快捷命令面板弹出层 (`SearchModal`)**：
+  - 将顶部搜索框升级为命令面板式快捷搜索弹窗，支持 `Ctrl/Cmd+K` 唤醒、最近使用与我的收藏直达、多关键词空格组合检索、键盘上下切换及回车直达工具。
+
 ## [0.7.0] - 2026-12-08
 
 ### Added
