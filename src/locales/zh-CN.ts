@@ -1686,6 +1686,57 @@ export default {
         downgrade: '版本降级'
       }
     },
+    lanScanner: {
+      name: '局域网设备扫描',
+      desc: 'CIDR/IP 段无特权扫描在线主机、ARP MAC 与厂商识别、mDNS 主机名解析、常见服务端口与 HTTP/SSH 横幅发现',
+      webDemoNotice: '当前处于 Web 预览模式：真实 ARP / TCP / mDNS 局域网探测仅在 Tauri 桌面端可用，下方点击「开始扫描」将展示模拟局域网设备数据。',
+      detectedInterfaces: '本机网卡网段',
+      refreshIfaces: '刷新网卡',
+      targetRange: '扫描网段或 IP 范围',
+      timeoutLabel: '单探测超时',
+      fastLan: '极速内网',
+      balanced: '均衡',
+      thorough: '跨路由/慢速',
+      grabBanners: '抓取 SSH/HTTP 服务指纹与页面标题',
+      startScan: '开始扫描',
+      stopScan: '停止扫描',
+      portProfile: '探测端口模板',
+      profiles: {
+        smart: '智能综合 (15 端口)',
+        infra: '基础设施 / 运维 (12 端口)',
+        dev: '全栈开发端口 (14 端口)',
+        fast: '极速存活 (6 端口)',
+        custom: '自定义端口列表'
+      },
+      scanningProgress: '正在扫描 ({scanned}/{total}) · 已发现 {alive} 台在线主机',
+      scanCancelled: '已手动中止扫描',
+      scanCompleted: '扫描完成',
+      hostsFound: '台在线主机',
+      errorTooLarge: '目标主机数量过多（{count} 个），单次最多支持 1024 个 IP（例如 /22 或更小网段）',
+      errorInvalidRange: '网段格式无效，支持 192.168.1.0/24、192.168.1.1-50 或单个 IP',
+      errorNoPorts: '请至少指定 1 个有效端口（范围 1-65535）',
+      filters: {
+        all: '全部设备',
+        withPorts: '有开放端口'
+      },
+      openServicesLabel: '个开放服务',
+      filterPlaceholder: '筛选 IP、主机名、MAC、厂商、端口或服务名...',
+      emptyTitle: '准备就绪，开始发现局域网设备',
+      emptyDesc: '支持 CIDR（如 192.168.1.0/24）与 IP 范围，无 Root 权限即可结合 TCP 探测、ARP 邻接表与 mDNS 解析识别路由器、NAS、开发机和物联网设备。',
+      noPortsOpen: '主机在线（ARP/RST 响应），所选模板端口均未开放',
+      details: '横幅 / 详情',
+      noFilterMatch: '没有符合当前筛选条件的主机',
+      kinds: {
+        gateway: '网关 / 路由',
+        self: '本机',
+        nas: 'NAS 存储',
+        server: '服务器',
+        iot: 'IoT / 打印机',
+        web: 'Web 服务',
+        desktop: '终端主机',
+        other: '设备'
+      }
+    },
     harViewer: {
       name: 'HAR 文件查看器',
       desc: 'HTTP 抓包归档文件 (.har) 可视化分析，支持请求瀑布流、标头、Cookie、载荷及 cURL 生成',

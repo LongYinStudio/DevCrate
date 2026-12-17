@@ -2,10 +2,12 @@ pub mod port_scanner;
 pub mod http_client;
 pub mod http_benchmark;
 pub mod tray;
+pub mod lan_scanner;
 
 use std::sync::atomic::Ordering;
 use http_benchmark::{run_http_benchmark, stop_http_benchmark, BenchmarkControlState};
 use http_client::send_http_request;
+use lan_scanner::{get_local_networks, scan_lan, stop_lan_scan, LanScanControlState};
 use port_scanner::{get_listening_ports, kill_process, scan_ports};
 use tauri::{Manager, WindowEvent};
 use tray::{set_close_to_tray, setup_tray, sync_tray_menu, TrayState};
@@ -21,6 +23,7 @@ pub fn run() {
     tauri::Builder::default()
         .manage(BenchmarkControlState::default())
         .manage(TrayState::default())
+        .manage(LanScanControlState::default())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             setup_tray(app)?;
@@ -50,7 +53,10 @@ pub fn run() {
             run_http_benchmark,
             stop_http_benchmark,
             set_close_to_tray,
-            sync_tray_menu
+            sync_tray_menu,
+            get_local_networks,
+            scan_lan,
+            stop_lan_scan
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

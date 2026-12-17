@@ -1686,6 +1686,57 @@ export default {
         downgrade: 'Downgrade'
       }
     },
+    lanScanner: {
+      name: 'LAN Device & Service Scanner',
+      desc: 'Unprivileged CIDR/IP range sweep with ARP MAC & vendor lookup, mDNS hostnames, open port discovery, and HTTP/SSH banner grabbing',
+      webDemoNotice: 'Running in Web Preview mode: native ARP / TCP / mDNS LAN probing requires the Tauri desktop app. Clicking Start Scan will populate realistic demo devices.',
+      detectedInterfaces: 'Local Subnets',
+      refreshIfaces: 'Refresh',
+      targetRange: 'Target CIDR / IP Range',
+      timeoutLabel: 'Probe Timeout',
+      fastLan: 'Fast LAN',
+      balanced: 'Balanced',
+      thorough: 'Thorough',
+      grabBanners: 'Grab SSH / HTTP banners & page titles',
+      startScan: 'Start Scan',
+      stopScan: 'Stop Scan',
+      portProfile: 'Port Profile',
+      profiles: {
+        smart: 'Smart Discovery (15 ports)',
+        infra: 'Infrastructure & Ops (12 ports)',
+        dev: 'Dev Stack Ports (14 ports)',
+        fast: 'Fast Alive (6 ports)',
+        custom: 'Custom Ports'
+      },
+      scanningProgress: 'Scanning ({scanned}/{total}) · {alive} alive hosts found',
+      scanCancelled: 'Scan stopped',
+      scanCompleted: 'Scan complete',
+      hostsFound: 'online hosts',
+      errorTooLarge: 'Target range too large ({count} IPs). Up to 1024 hosts per scan are allowed (e.g. /22 or smaller).',
+      errorInvalidRange: 'Invalid IP range. Use CIDR (192.168.1.0/24), dash range (192.168.1.1-50), or a single IP.',
+      errorNoPorts: 'Please specify at least one valid TCP port (1-65535).',
+      filters: {
+        all: 'All Hosts',
+        withPorts: 'With Open Ports'
+      },
+      openServicesLabel: 'open services',
+      filterPlaceholder: 'Filter by IP, hostname, MAC, vendor, port, or banner...',
+      emptyTitle: 'Ready to Discover LAN Devices',
+      emptyDesc: 'Scan CIDR subnets or IP ranges without root privileges using concurrent TCP knocks, ARP neighbor table diffing, OUI vendor lookup, and mDNS reverse resolution.',
+      noPortsOpen: 'Host alive (ARP / TCP RST), no probed ports open',
+      details: 'Banners',
+      noFilterMatch: 'No hosts match the current filter',
+      kinds: {
+        gateway: 'Gateway',
+        self: 'This Device',
+        nas: 'NAS',
+        server: 'Server',
+        iot: 'IoT / Printer',
+        web: 'Web Service',
+        desktop: 'Workstation',
+        other: 'Host'
+      }
+    },
     harViewer: {
       name: 'HAR File Viewer',
       desc: 'Visual inspector for HTTP Archive logs (.har), featuring waterfall timeline, headers, cookies, payload, and cURL generation',

@@ -50,7 +50,8 @@ import {
   Palette,
   BookType,
   Award,
-  AppWindow
+  AppWindow,
+  Radar
 } from 'lucide-vue-next';
 import type { CategoryInfo, ToolItem, CategoryId } from './types';
 
@@ -95,6 +96,7 @@ import CodeDiff from './text/CodeDiff.vue';
 import SemverTester from './text/SemverTester.vue';
 import HarViewer from './network/HarViewer.vue';
 import PortScanner from './network/PortScanner.vue';
+import LanScanner from './network/LanScanner.vue';
 import WsSseTester from './network/WsSseTester.vue';
 import RestClient from './network/RestClient.vue';
 import HttpBenchmark from './network/HttpBenchmark.vue';
@@ -1140,6 +1142,39 @@ export const tools: ToolItem[] = [
       '释放'
     ],
     component: markRaw(PortScanner),
+  },
+  {
+    id: 'lan-scanner',
+    categoryId: 'network',
+    nameKey: 'tools.lanScanner.name',
+    descKey: 'tools.lanScanner.desc',
+    icon: markRaw(Radar),
+    keywords: [
+      'lan',
+      'subnet',
+      'cidr',
+      'ip',
+      'arp',
+      'mac',
+      'vendor',
+      'mdns',
+      'bonjour',
+      'nas',
+      'ssh',
+      'http',
+      'discovery',
+      'scanner',
+      'network',
+      '局域网',
+      '网段',
+      '设备发现',
+      'IP扫描',
+      '内网',
+      '端口发现',
+      '路由器',
+      '树莓派'
+    ],
+    component: markRaw(LanScanner),
   },
   {
     id: 'ws-sse-tester',

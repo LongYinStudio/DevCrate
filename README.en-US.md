@@ -67,6 +67,7 @@
 - **Text Inspector & Case Converter**: Character/word/line/byte statistics and programming casing conversions
 
 ### Network
+- **LAN Device & Service Scanner**: Unprivileged async Rust LAN discovery tool featuring automatic local interface/CIDR detection, concurrent TCP knock sweeps (identifying alive hosts via both open sockets and `ConnectionRefused`), pre/post ARP neighbor table diffing with IEEE OUI vendor lookup, pure-Rust mDNS reverse PTR resolution, optional SSH/HTTP banner & page title grabbing, one-click web service links, and Markdown / CSV / JSON inventory exports
 - **HTTP Load Benchmark**: Concurrent HTTP stress & latency benchmarking powered by a Rust async worker pool (`wrk` / `hey` style), supporting fixed-request or fixed-duration runs, Keep-Alive pooling, live progress, QPS/bandwidth, P50/P90/P95/P99 percentiles, 10-bucket latency histogram, Markdown summary export, and equivalent `hey` / `oha` CLI commands
 - **REST API Client**: Lightweight HTTP/REST debugger with Query params, Bearer/Basic/API Key auth, JSON & form bodies, local history, and CORS-free Tauri native `reqwest` transport (plus offline mock echo), supporting direct cURL paste/import and `cURL` / `fetch` / `axios` / Python / Go / Rust snippet conversion
 - **HTTP Status Codes Reference**: Complete RFC 9110 & Nginx / Cloudflare HTTP status code guide with instant search, REST API status advisor, root causes, troubleshooting checklists, cache/retry semantics, and header filtering
